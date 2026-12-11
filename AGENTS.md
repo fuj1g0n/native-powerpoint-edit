@@ -10,7 +10,7 @@ Write repository content in English. Keep skills and docs minimal, concrete, and
 - `.claude-plugin/plugin.json`: Claude Code plugin manifest (must match `plugin.json` metadata).
 - `skills/native-powerpoint-edit/SKILL.md`: skill entry point.
 
-Do not add `apm.yml` just to pick a consumer installer. Keep the skill script-free unless a failure meets the promotion rule in [docs/design.md](docs/design.md).
+Do not add `apm.yml` or introduce APM. Keep the skill script-free unless a failure meets the promotion rule in [docs/design.md](docs/design.md).
 
 ## Public repository hygiene
 
