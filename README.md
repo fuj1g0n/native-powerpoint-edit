@@ -11,7 +11,8 @@ A portable skill package for reading and editing Microsoft PowerPoint files thro
 
 ### User-level plugin install
 
-#### GitHub Copilot
+<details>
+<summary>GitHub Copilot</summary>
 
 Install directly from GitHub:
 
@@ -26,7 +27,10 @@ copilot plugin marketplace add <marketplace-source>
 copilot plugin install native-powerpoint-edit@<marketplace>
 ```
 
-#### Claude Code
+</details>
+
+<details>
+<summary>Claude Code</summary>
 
 Inside a Claude Code terminal session (v2.1.337 or later), install directly at user scope from GitHub:
 
@@ -40,7 +44,10 @@ From your shell, install at user scope through a Claude marketplace that referen
 claude plugin install native-powerpoint-edit --marketplace <marketplace-source>
 ```
 
-#### OpenAI Codex
+</details>
+
+<details>
+<summary>OpenAI Codex</summary>
 
 Codex CLI installs plugins from a marketplace and has no direct non-marketplace install command. Reference `fuj1g0n/native-powerpoint-edit` in a Codex marketplace (`.agents/plugins/marketplace.json`) and run:
 
@@ -51,7 +58,12 @@ codex plugin add native-powerpoint-edit@<marketplace>
 
 Omit `codex plugin marketplace add` when the entry lives in the auto-discovered personal `~/.agents/plugins/marketplace.json`.
 
+</details>
+
 ### User-level plain Agent Skill install (any compatible client)
+
+<details>
+<summary>gh skill install</summary>
 
 Install the plain skill at user scope with `gh skill install`. Set `--agent` to your client (such as `github-copilot`, `claude-code`, `codex`, `cursor`, or `universal`) and `--pin` to a commit SHA:
 
@@ -60,6 +72,8 @@ gh skill install fuj1g0n/native-powerpoint-edit skills/native-powerpoint-edit --
 ```
 
 Omit `--agent` for the default (`github-copilot`), or pass `--dir <path>` to target a custom user skills directory.
+
+</details>
 
 ## Documentation
 
