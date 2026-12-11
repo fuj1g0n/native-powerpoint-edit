@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "native-powerpoint-edit",
+  "version": "0.1.0",
+  "description": "Read and edit PowerPoint presentations through Windows desktop PowerPoint COM automation.",
+  "author": {
+    "name": "fuj1g0n"
+  },
+  "repository": "https://github.com/fuj1g0n/native-powerpoint-edit",
+  "license": "Apache-2.0"
+}

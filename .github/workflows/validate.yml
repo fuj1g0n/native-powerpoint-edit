@@ -1,0 +1,32 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin manifests and skill frontmatter
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+
+          root = json.loads(pathlib.Path("plugin.json").read_text(encoding="utf-8"))
+          claude = json.loads(pathlib.Path(".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+          assert root.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "invalid $schema"
+          for key in ("name", "version", "description", "author", "repository", "license"):
+              assert root.get(key) == claude.get(key), f"manifest mismatch on {key}"
+
+          skill = pathlib.Path("skills/native-powerpoint-edit/SKILL.md").read_text(encoding="utf-8")
+          assert skill.startswith("---\n"), "missing frontmatter"
+          fm = skill.split("---\n", 2)[1]
+          assert "name: native-powerpoint-edit" in fm, "missing skill name"
+          assert "description:" in fm, "missing skill description"
+          print("manifest parity and skill frontmatter OK")
+          PY
