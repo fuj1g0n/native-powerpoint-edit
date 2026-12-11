@@ -9,10 +9,21 @@ A portable skill package for reading and editing Microsoft PowerPoint files thro
 
 ## Install
 
-- **GitHub Copilot**: Install directly with `copilot plugin install fuj1g0n/native-powerpoint-edit`, or reference this repository (pinned to a full 40-character commit SHA) from a remote or local Copilot marketplace.
-- **OpenAI Codex**: Reference this repository from a Codex marketplace (root `plugin.json` is supported natively), or install the plain skill subpath.
-- **Claude Code**: Reference this repository from a Claude marketplace, pass `--plugin-dir`, or copy the plugin directory under `~/.claude/skills/`.
-- **Plain Agent Skill (any compatible client)**: Install `skills/native-powerpoint-edit/` via `gh skill install fuj1g0n/native-powerpoint-edit skills/native-powerpoint-edit --pin <full-40-char-sha>` or `npx skills`.
+- **GitHub Copilot**:
+
+  ```sh
+  copilot plugin install fuj1g0n/native-powerpoint-edit
+  ```
+
+  To pin to a specific commit SHA, reference `fuj1g0n/native-powerpoint-edit` from a remote or local Copilot `marketplace.json` and install `native-powerpoint-edit@<marketplace>`.
+
+- **Claude Code**: Reference `fuj1g0n/native-powerpoint-edit` from a Claude marketplace and run `/plugin install native-powerpoint-edit@<marketplace>`, or pass `--plugin-dir <local-clone>` (`.claude-plugin/plugin.json` is co-located over `skills/`).
+- **OpenAI Codex**: Reference `fuj1g0n/native-powerpoint-edit` from a Codex marketplace (root `plugin.json` is supported natively), or install the plain skill subpath.
+- **Plain Agent Skill (any compatible client)**:
+
+  ```sh
+  gh skill install fuj1g0n/native-powerpoint-edit skills/native-powerpoint-edit --pin <full-40-char-sha>
+  ```
 
 Do not install the same package through two managers in the same tool and scope.
 
