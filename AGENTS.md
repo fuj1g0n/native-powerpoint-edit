@@ -18,9 +18,8 @@ Never commit credentials, tenant hostnames, internal URLs, personal paths, priva
 
 ## Validation
 
-Run before opening a PR:
+Use the toolchain declared in [`mise.toml`](mise.toml) and pinned in `mise.lock`. Run before opening a PR:
 
 1. `git diff --check`
-2. Parse `plugin.json` and `.claude-plugin/plugin.json` as valid JSON and confirm matching `name`, `version`, `description`, `author`, `repository`, and `license`.
-3. Verify `skills/native-powerpoint-edit/SKILL.md` frontmatter, links, and contract rules.
-4. Scan diffs for private data, tenant references, or session-specific numbers.
+2. `mise run audit` (verifies `plugin.json` and `.claude-plugin/plugin.json` parity excluding `$schema` and `extensions`, plus `skills/*/SKILL.md` frontmatter).
+3. Scan diffs for private data, tenant references, or session-specific numbers.

@@ -1,10 +1,30 @@
 name: validate
 
 on:
+  workflow_dispatch:
   pull_request:
+    paths:
+      - "plugin.json"
+      - ".claude-plugin/plugin.json"
+      - "scripts/**"
+      - "skills/**"
+      - "mise.toml"
+      - "mise.lock"
+      - ".github/workflows/validate.yml"
   push:
     branches:
       - main
+    paths:
+      - "plugin.json"
+      - ".claude-plugin/plugin.json"
+      - "scripts/**"
+      - "skills/**"
+      - "mise.toml"
+      - "mise.lock"
+      - ".github/workflows/validate.yml"
+
+env:
+  MISE_LOCKED: "1"
 
 jobs:
   check:
@@ -12,21 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate plugin manifests and skill frontmatter
-        run: |
-          python3 - <<'PY'
-          import json, pathlib, sys
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          version: "2026.12.1"
 
-          root = json.loads(pathlib.Path("plugin.json").read_text(encoding="utf-8"))
-          claude = json.loads(pathlib.Path(".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-          assert root.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "invalid $schema"
-          for key in ("name", "version", "description", "author", "repository", "license"):
-              assert root.get(key) == claude.get(key), f"manifest mismatch on {key}"
-
-          skill = pathlib.Path("skills/native-powerpoint-edit/SKILL.md").read_text(encoding="utf-8")
-          assert skill.startswith("---\n"), "missing frontmatter"
-          fm = skill.split("---\n", 2)[1]
-          assert "name: native-powerpoint-edit" in fm, "missing skill name"
-          assert "description:" in fm, "missing skill description"
-          print("manifest parity and skill frontmatter OK")
-          PY
+      - name: Audit manifests and skill frontmatter
+        run: mise run audit

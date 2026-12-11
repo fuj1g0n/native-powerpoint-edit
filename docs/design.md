@@ -19,7 +19,7 @@ This repository ships `skills/native-powerpoint-edit/SKILL.md` with two manifest
 - `plugin.json`: Agent Plugins 1.0 manifest for GitHub Copilot, VS Code, and OpenAI Codex (takes precedence over `.claude-plugin/plugin.json` in Agent Plugins clients).
 - `.claude-plugin/plugin.json`: Claude Code plugin manifest for native Claude Code loading without duplicating skill files.
 
-CI validates that shared metadata fields (`name`, `version`, `description`, `author`, `repository`, `license`) match across both manifests.
+`mise run audit` runs `scripts/check-plugin-manifests.mjs` to enforce that `.claude-plugin/plugin.json` matches `plugin.json` (excluding `$schema` and `extensions`) and that every skill declares valid frontmatter.
 
 ## Why no scripts are bundled
 
