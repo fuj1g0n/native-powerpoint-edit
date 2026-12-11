@@ -1,0 +1,6 @@
+[tools]
+node = "24.22.1"
+
+[tasks.audit]
+description = "Audit plugin manifest parity and skill frontmatter"
+run = "node scripts/check-plugin-manifests.mjs"
