@@ -39,11 +39,14 @@ Automate Windows desktop Microsoft PowerPoint directly through COM (`PowerPoint.
 - Batch multi-slide work in one open session on large decks.
 - Plain `Slides.Paste` drops source themes; preserve source formatting and verify geometry when slide sizes differ.
 - For `ReadOnlyRecommended` files you intend to update, open with `Untitled = -1` and save via `SaveCopyAs2`. Report Protected View (`Zone.Identifier`) blocks rather than bypassing security.
+- `WithWindow = 0` supports local and OneDrive reads, edits, `TextFrame2.TextRange.Bound*`, `SaveCopyAs2`, and `Slide.Export` without showing a window; only window-dependent calls such as `ActiveWindow.View.GotoSlide(index)` require `WithWindow = -1`.
+- `Slide.Comments` exposes legacy comments only; Microsoft 365 modern comments are not exposed via COM and return `Count = 0`.
+- Without Interop assemblies in PowerShell, `MsoTriState` uses `-1` (`msoTrue`) and `0` (`msoFalse`), and `ColorFormat.RGB` uses BGR integer order (`R + G * 256 + B * 65536`).
 - COM exit code 0 proves parameter acceptance, not visual correctness. After edits, export modified slides with `Slide.Export` at an explicit pixel width, inspect the PNGs for clipping, overlap, wrapping, and contrast, then fix and re-export.
 
 ## Invariants
 
-- Retain pre-open `Presentation` RCWs across `Open()` and compare `IUnknown` identities (`Marshal.GetIUnknownForObject`), because early release lets COM reuse proxy addresses and misidentify already-open windows.
+- Retain pre-open `Presentation` RCWs across `Open()`, compare `IUnknown` identities (`Marshal.GetIUnknownForObject`), and release every returned `IntPtr` with `Marshal.Release`, because early RCW release lets COM reuse proxy addresses and unreleased `IUnknown` pointers keep `POWERPNT.EXE` alive.
 - Close only presentations you newly opened and do not call `Application.Quit()`, because PowerPoint is a single-instance desktop server that may hold unrelated work.
 - Refuse to overwrite an already-open deck with unsaved user edits (`Saved -eq 0` while `AutoSaveOn` is false) unless approved, because mutating or saving can discard user changes.
 - Re-read current slide indices before each edit turn on live shared decks, because manual edits shift indices.
