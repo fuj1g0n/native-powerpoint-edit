@@ -14,12 +14,22 @@ COM is not the right tool for every PowerPoint task. Operational rules, anti-pat
 
 ## Packaging
 
-This repository ships `skills/native-powerpoint-edit/SKILL.md` with two manifests sharing the same `skills/` tree:
+This repository ships `skills/native-powerpoint-edit/SKILL.md` with two plugin manifests that share the same `skills/` tree:
 
 - `plugin.json`: Agent Plugins 1.0 manifest for GitHub Copilot, VS Code, and OpenAI Codex (takes precedence over `.claude-plugin/plugin.json` in Agent Plugins clients).
 - `.claude-plugin/plugin.json`: Claude Code plugin manifest for native Claude Code loading without duplicating skill files.
 
-`mise run audit` runs `scripts/check-plugin-manifests.mjs` to enforce that `.claude-plugin/plugin.json` matches `plugin.json` (excluding `$schema` and `extensions`) and that every skill declares valid frontmatter.
+The repository also hosts three self-hosted marketplace manifests that point to the root plugin (`./`):
+
+- `.github/plugin/marketplace.json`: marketplace manifest for GitHub Copilot App and Copilot CLI.
+- `.claude-plugin/marketplace.json`: marketplace manifest for Claude Code.
+- `.agents/plugins/marketplace.json`: marketplace manifest for OpenAI Codex.
+
+These marketplace manifests sit beside `plugin.json` to support marketplace-first installs in GitHub Copilot App, Copilot CLI, Claude Code, and OpenAI Codex. Copilot CLI also deprecates direct `owner/repo` installs. Keeping `plugin.json` and `.claude-plugin/plugin.json` at the root preserves compatibility with external marketplaces that reference this repository.
+
+The marketplace name `fuj1g0n-native-powerpoint-edit` includes the owner prefix so it does not collide with other user-scope marketplaces.
+
+`mise run audit` runs `scripts/check-plugin-manifests.mjs` to enforce parity across the plugin manifests, all three marketplace manifests, and every skill's frontmatter. Bump `version` together across plugin and marketplace manifests because Claude Code requires a version bump to detect updates.
 
 ## Why no scripts are bundled
 

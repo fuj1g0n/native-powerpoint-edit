@@ -8,6 +8,9 @@ Write repository content in English. Keep skills and docs minimal, concrete, and
 
 - `plugin.json`: root Agent Plugins 1.0 manifest.
 - `.claude-plugin/plugin.json`: Claude Code plugin manifest (must match `plugin.json` metadata).
+- `.github/plugin/marketplace.json`: self-hosted GitHub Copilot marketplace manifest.
+- `.claude-plugin/marketplace.json`: self-hosted Claude Code marketplace manifest (must match `.github/plugin/marketplace.json`).
+- `.agents/plugins/marketplace.json`: self-hosted OpenAI Codex marketplace manifest.
 - `skills/native-powerpoint-edit/SKILL.md`: skill entry point.
 
 Do not add `apm.yml` or introduce APM. Keep the skill script-free unless a failure meets the promotion rule in [docs/design.md](docs/design.md).
@@ -21,5 +24,5 @@ Never commit credentials, tenant hostnames, internal URLs, personal paths, priva
 Use the toolchain declared in [`mise.toml`](mise.toml) and pinned in `mise.lock`. Run before opening a PR:
 
 1. `git diff --check`
-2. `mise run audit` (verifies `plugin.json` and `.claude-plugin/plugin.json` parity excluding `$schema` and `extensions`, plus `skills/*/SKILL.md` frontmatter).
+2. `mise run audit` (verifies parity across `plugin.json`, `.claude-plugin/plugin.json`, `.github/plugin/marketplace.json`, `.claude-plugin/marketplace.json`, and `.agents/plugins/marketplace.json`, plus `skills/*/SKILL.md` frontmatter).
 3. Scan diffs for private data, tenant references, or session-specific numbers.

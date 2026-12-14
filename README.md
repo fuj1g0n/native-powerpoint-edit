@@ -1,6 +1,6 @@
 # native-powerpoint-edit
 
-A portable skill package for reading and editing Microsoft PowerPoint files through Windows desktop PowerPoint COM automation. It ships both an [Agent Plugins 1.0](https://agent-plugins.org/) manifest (`plugin.json`) and a [Claude Code plugin](https://code.claude.com/docs/en/plugins/manifest-reference) manifest (`.claude-plugin/plugin.json`) beside `skills/native-powerpoint-edit/SKILL.md`.
+A portable skill package for reading and editing Microsoft PowerPoint files through Windows desktop PowerPoint COM automation. It ships an [Agent Plugins 1.0](https://agent-plugins.org/) manifest (`plugin.json`) and a [Claude Code plugin](https://code.claude.com/docs/en/plugins/manifest-reference) manifest (`.claude-plugin/plugin.json`) beside `skills/native-powerpoint-edit/SKILL.md`. The repository also acts as a self-hosted plugin marketplace for GitHub Copilot, Claude Code, and OpenAI Codex.
 
 ## Requirements
 
@@ -11,26 +11,75 @@ A portable skill package for reading and editing Microsoft PowerPoint files thro
 
 ### User-level plugin install
 
+#### Desktop App
+
 <details>
-<summary>GitHub Copilot</summary>
+<summary>GitHub Copilot App</summary>
 
-Install directly from GitHub:
+1. Select **Customize** in the app sidebar.
+2. Select the marketplace settings control next to the marketplace dropdown and add `fuj1g0n/native-powerpoint-edit`.
+3. Search **Browse** for `native-powerpoint-edit` and select **Install**.
+
+</details>
+
+<details>
+<summary>Claude Desktop</summary>
+
+1. Select **Plugins** in the sidebar (or select **Customize**, then **Plugins**).
+2. Select **Add**, then **Add marketplace**, and enter `fuj1g0n/native-powerpoint-edit`.
+3. Select `native-powerpoint-edit` in the plugin list, then select **Add**.
+
+Plugins added this way save to your account and sync to Cowork and Claude Code.
+
+</details>
+
+<details>
+<summary>ChatGPT desktop app (Codex)</summary>
+
+Personal custom GitHub marketplaces are registered through Codex CLI (or `~/.agents/plugins/marketplace.json`) and installed from the desktop app's Plugins Directory. Workspace admins can instead import the repository from **Admin Console > Plugins > Add > Import marketplace**.
+
+1. Register the marketplace from your terminal:
+
+   ```sh
+   codex plugin marketplace add fuj1g0n/native-powerpoint-edit
+   ```
+
+2. Restart the ChatGPT desktop app and open the **Plugins** tab.
+3. Choose the `native-powerpoint-edit (fuj1g0n)` marketplace, open `native-powerpoint-edit`, and select the **+** button to install it.
+
+</details>
+
+#### CLI
+
+<details>
+<summary>GitHub Copilot CLI</summary>
+
+Add this repository as a marketplace and install the plugin at user scope:
 
 ```sh
-copilot plugin install fuj1g0n/native-powerpoint-edit
+copilot plugin marketplace add fuj1g0n/native-powerpoint-edit
+copilot plugin install native-powerpoint-edit@fuj1g0n-native-powerpoint-edit
 ```
 
-Direct `owner/repo` installs are deprecated in Copilot CLI. For SHA-pinned and forward-compatible installs, reference `fuj1g0n/native-powerpoint-edit` in a Copilot `marketplace.json` and run:
-
-```sh
-copilot plugin marketplace add <marketplace-source>
-copilot plugin install native-powerpoint-edit@<marketplace>
-```
+To pin a full 40-character commit SHA, reference `fuj1g0n/native-powerpoint-edit` in your own `marketplace.json`.
 
 </details>
 
 <details>
 <summary>Claude Code</summary>
+
+From your shell, add this repository as a marketplace and install the plugin at user scope:
+
+```sh
+claude plugin marketplace add fuj1g0n/native-powerpoint-edit
+claude plugin install native-powerpoint-edit@fuj1g0n-native-powerpoint-edit
+```
+
+Or add the marketplace and install in one shell command (v2.1.292 or later):
+
+```sh
+claude plugin install native-powerpoint-edit --marketplace fuj1g0n/native-powerpoint-edit
+```
 
 Inside a Claude Code terminal session (v2.1.337 or later), install directly at user scope from GitHub:
 
@@ -38,40 +87,38 @@ Inside a Claude Code terminal session (v2.1.337 or later), install directly at u
 /plugin install fuj1g0n/native-powerpoint-edit
 ```
 
-From your shell, install at user scope through a Claude marketplace that references `fuj1g0n/native-powerpoint-edit`:
-
-```sh
-claude plugin install native-powerpoint-edit --marketplace <marketplace-source>
-```
-
 </details>
 
 <details>
-<summary>OpenAI Codex</summary>
+<summary>Codex CLI</summary>
 
-Codex CLI installs plugins from a marketplace and has no direct non-marketplace install command. Reference `fuj1g0n/native-powerpoint-edit` in a Codex marketplace (`.agents/plugins/marketplace.json`) and run:
+Add this repository as a marketplace and install the plugin at user scope:
 
 ```sh
-codex plugin marketplace add <marketplace-source>
-codex plugin add native-powerpoint-edit@<marketplace>
+codex plugin marketplace add fuj1g0n/native-powerpoint-edit
+codex plugin add native-powerpoint-edit@fuj1g0n-native-powerpoint-edit
 ```
 
-Omit `codex plugin marketplace add` when the entry lives in the auto-discovered personal `~/.agents/plugins/marketplace.json`.
+Omit `codex plugin marketplace add` when you declare `fuj1g0n/native-powerpoint-edit` in your personal `~/.agents/plugins/marketplace.json`.
 
 </details>
 
-### User-level plain Agent Skill install (any compatible client)
+### User-level Agent Skill install (any compatible client)
 
 <details>
-<summary>gh skill install</summary>
+<summary>npx skills</summary>
 
-Install the plain skill at user scope with `gh skill install`. Set `--agent` to your client (such as `github-copilot`, `claude-code`, `codex`, `cursor`, or `universal`) and `--pin` to a commit SHA:
+Requires Node.js 22.20 or later. Pass `-g` (`--global`) to install the plain skill at user scope across compatible clients:
 
 ```sh
-gh skill install fuj1g0n/native-powerpoint-edit skills/native-powerpoint-edit --scope user --agent <agent> --pin <full-40-char-sha>
+npx skills add fuj1g0n/native-powerpoint-edit -g
 ```
 
-Omit `--agent` for the default (`github-copilot`), or pass `--dir <path>` to target a custom user skills directory.
+To target a specific client or pin a release tag or full commit SHA:
+
+```sh
+npx skills add fuj1g0n/native-powerpoint-edit@<tag-or-full-40-char-sha> --skill native-powerpoint-edit -g -a <agent>
+```
 
 </details>
 

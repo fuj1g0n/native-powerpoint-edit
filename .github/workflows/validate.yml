@@ -6,6 +6,9 @@ on:
     paths:
       - "plugin.json"
       - ".claude-plugin/plugin.json"
+      - ".github/plugin/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+      - ".agents/plugins/marketplace.json"
       - "scripts/**"
       - "skills/**"
       - "mise.toml"
@@ -17,6 +20,9 @@ on:
     paths:
       - "plugin.json"
       - ".claude-plugin/plugin.json"
+      - ".github/plugin/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+      - ".agents/plugins/marketplace.json"
       - "scripts/**"
       - "skills/**"
       - "mise.toml"

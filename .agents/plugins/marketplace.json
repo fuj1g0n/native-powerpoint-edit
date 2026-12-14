@@ -1,0 +1,20 @@
+{
+  "name": "fuj1g0n-native-powerpoint-edit",
+  "interface": {
+    "displayName": "native-powerpoint-edit (fuj1g0n)"
+  },
+  "plugins": [
+    {
+      "name": "native-powerpoint-edit",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
