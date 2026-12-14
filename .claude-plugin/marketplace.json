@@ -1,0 +1,18 @@
+{
+  "name": "fuj1g0n-native-powerpoint-edit",
+  "owner": {
+    "name": "fuj1g0n"
+  },
+  "metadata": {
+    "description": "Self-hosted marketplace for native-powerpoint-edit.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "native-powerpoint-edit",
+      "description": "Read and edit PowerPoint presentations through Windows desktop PowerPoint COM automation.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
