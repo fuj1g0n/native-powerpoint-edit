@@ -21,8 +21,9 @@ Never commit credentials, tenant hostnames, internal URLs, personal paths, priva
 
 ## Validation
 
-Use the toolchain declared in [`mise.toml`](mise.toml) and pinned in `mise.lock`. Run before opening a PR:
+Use the toolchain declared in [`mise.toml`](mise.toml) and pinned in `mise.lock`. Run these checks before opening a PR:
 
 1. `git diff --check`
-2. `mise run audit` (verifies parity across `plugin.json`, `.claude-plugin/plugin.json`, `.github/plugin/marketplace.json`, `.claude-plugin/marketplace.json`, and `.agents/plugins/marketplace.json`, plus `skills/*/SKILL.md` frontmatter).
-3. Scan diffs for private data, tenant references, or session-specific numbers.
+2. `mise run audit` to verify parity across `plugin.json`, `.claude-plugin/plugin.json`, `.github/plugin/marketplace.json`, `.claude-plugin/marketplace.json`, and `.agents/plugins/marketplace.json`, plus `skills/*/SKILL.md` frontmatter.
+3. `node scripts/test-plugin-install.mjs <copilot|claude|codex>` for each CLI installed locally. GitHub Actions runs this unauthenticated matrix across GitHub Copilot CLI, Claude Code CLI, and OpenAI Codex CLI.
+4. Scan diffs for private data, tenant references, or session-specific numbers.
